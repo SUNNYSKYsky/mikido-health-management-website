@@ -11,7 +11,7 @@
 
 ## 查看与更新
 - **查看部署**：仓库 **Actions** 标签 → 选最近一次运行 → 完成后在 `deploy` 步骤或 Settings→Pages 顶部看到网址：
-  `https://YOUR_GITHUB_USERNAME.github.io/mikido-health-management-website/`
+  `https://SUNNYSKYsky.github.io/mikido-health-management-website/`
 - **更新网站**：修改 `site/` 内文件 → 提交并推送到 `main` → 自动重新部署。
 - **回滚**：在 Actions 中 re-run 之前成功的工作流，或 `git revert` 后再推送。
 
