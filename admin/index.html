@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>美希堂后台管理</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div id="login-view" class="login-wrap" hidden>
+    <form id="login-form" class="login-card" autocomplete="on">
+      <h1>美希堂后台管理</h1>
+      <p class="muted">仅限授权账号登录</p>
+      <div class="fg"><label for="email">邮箱</label><input id="email" type="email" autocomplete="username" required></div>
+      <div class="fg"><label for="password">密码</label><input id="password" type="password" autocomplete="current-password" required></div>
+      <div class="fg" id="mfa-fg" hidden><label for="mfa">动态验证码 (TOTP)</label><input id="mfa" inputmode="numeric" autocomplete="one-time-code"></div>
+      <div class="mfa-panel" id="mfa-enroll" hidden>
+        <p>请使用认证器扫描二维码完成首次绑定。</p>
+        <img id="mfa-qr" alt="TOTP 绑定二维码">
+      </div>
+      <p class="muted" id="mfa-help" hidden></p>
+      <button class="btn" id="login-btn" type="submit">登录</button>
+      <div id="login-status" class="status" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <div id="app-view" hidden>
+    <header class="topbar">
+      <div class="brand">美希堂后台</div>
+      <nav class="tabs" id="tabs"></nav>
+      <div class="account"><span id="acct"></span> <button class="btn ghost" id="logout-btn">退出</button></div>
+    </header>
+    <main id="main" class="main"><div class="empty">加载中…</div></main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="modal-root"></div>
+
+  <!-- 供应链：生产前应改为本地 vendor 固定版本 + SRI（见 ADR-010） -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script>
+    (function(){
+      var local = location.hostname === "127.0.0.1" || location.hostname === "localhost";
+      document.write('<script src="' + (local ? 'config.local.js' : 'config.js') + '" onerror="/* 未配置则停留登录页并提示 */"><\/script>');
+    })();
+  </script>
+  <script src="ui.js"></script>
+  <script src="api.js"></script>
+  <script src="auth.js"></script>
+  <script src="leads.js"></script>
+  <script src="content.js"></script>
+  <script src="events.js"></script>
+  <script src="assets.js"></script>
+  <script src="settings.js"></script>
+  <script src="audit.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

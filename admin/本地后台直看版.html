@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>美希堂后台管理｜本地直看版</title>
+  <link rel="stylesheet" href="本地后台直看版.css">
+</head>
+<body>
+  <div class="preview-shell">
+    <aside class="sidebar" aria-label="后台模块导航">
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <div>
+          <strong>美希堂后台</strong>
+          <span>本地直看版</span>
+        </div>
+      </div>
+      <nav class="side-nav" id="side-nav">
+        <button class="active" data-view="dashboard">控制台</button>
+        <button data-view="leads">咨询线索</button>
+        <button data-view="articles">资讯管理</button>
+        <button data-view="events">活动管理</button>
+        <button data-view="assets">公开素材</button>
+        <button data-view="settings">网站设置</button>
+        <button data-view="audit">审计日志</button>
+        <button data-view="status">系统状态</button>
+        <button data-view="site">返回官网</button>
+        <button data-view="exit">退出查看</button>
+      </nav>
+    </aside>
+
+    <div class="workspace">
+      <div class="warning-bar">本地后台直看版｜未连接 Supabase、未连接真实数据库、所有内容仅用于界面查看，禁止用于正式业务。</div>
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="打开导航">☰</button>
+        <div>
+          <h1 id="page-title">控制台</h1>
+          <p id="page-subtitle">查看后台模块布局与操作流程；所有数字均为界面示例。</p>
+        </div>
+        <div class="local-badge">离线查看</div>
+      </header>
+      <main class="main" id="app" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="本地后台直看版.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+停止本地真实后台时，请按以下顺序操作：
+
+1. 关闭浏览器中的 http://127.0.0.1:8765/admin/ 页面。
+2. 停止静态网站服务和 Edge Functions 后台进程：
+   - 查看 backend/supabase/.local-runtime/static.pid
+   - 查看 backend/supabase/.local-runtime/functions.pid
+   - 使用任务管理器结束对应 PID，或在 PowerShell 中执行 Stop-Process -Id <PID>
+3. 如需停止 Supabase Local，请在 backend/supabase 目录手动执行：
+   supabase stop
+
+注意：
+- 不要执行 supabase db reset，除非已备份并明确确认允许重置本地数据库。
+- 不要修改 Windows 防火墙。
+- 不要开放公网端口。
+- 不要删除非 LOCAL_TEST_ONLY 数据。

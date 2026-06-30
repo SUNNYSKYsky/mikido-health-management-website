@@ -1,0 +1,16 @@
+js/backend-config.js
+admin/config.js
+**/.env
+**/.env.*
+!**/.env.example
+config.local.js
+backend-config.local.js
+*.key
+*.pem
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db
+deploy/public-site/
+*.zip
+*.before-transition-fix.*

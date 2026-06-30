@@ -1,0 +1,10 @@
+-- 创建首个 superadmin（占位 UUID；禁写真实账号）
+-- 步骤：1) 在 Supabase Dashboard 手动创建 Auth 用户(邮箱+密码) 2) 取其 user id 替换下方 UUID 3) 执行
+-- 注意：本系统不创建默认管理员，不写死密码。
+insert into private.profiles(id, display_name, email)
+values ('00000000-0000-0000-0000-000000000000', '首个管理员', 'REPLACE_WITH_REAL_EMAIL')
+on conflict (id) do nothing;
+
+insert into private.user_roles(user_id, role, created_by)
+values ('00000000-0000-0000-0000-000000000000', 'superadmin', '00000000-0000-0000-0000-000000000000')
+on conflict do nothing;

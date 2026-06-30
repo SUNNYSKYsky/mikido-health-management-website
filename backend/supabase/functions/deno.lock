@@ -1,0 +1,4 @@
+{
+  "version": "3",
+  "note": "占位 lock：首次 `deno cache` 或 `supabase functions serve` 后由 Deno 生成真实锁定哈希。生产部署前必须提交真实 deno.lock 以锁定供应链。"
+}

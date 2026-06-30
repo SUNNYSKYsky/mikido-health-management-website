@@ -1,0 +1,41 @@
+# Supabase 本地配置（占位；真实 project_id 由公司创建后填写）
+project_id = "mikido-local"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]            # 仅 public 走 Data API；private 不暴露
+extra_search_path = ["public"]
+max_rows = 200
+
+[db]
+port = 54322
+major_version = 15
+
+[auth]
+enable_signup = false           # 关闭公开注册
+enable_confirmations = true
+[auth.mfa]
+max_enrolled_factors = 5
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+[functions.submit-lead]
+verify_jwt = false
+[functions.public-content]
+verify_jwt = false
+[functions.healthcheck]
+verify_jwt = false
+[functions.admin-leads]
+verify_jwt = true
+[functions.admin-content]
+verify_jwt = true
+[functions.admin-assets]
+verify_jwt = true
+[functions.admin-settings]
+verify_jwt = true
+[functions.admin-audit]
+verify_jwt = true
+[functions.notification-worker]
+verify_jwt = true
