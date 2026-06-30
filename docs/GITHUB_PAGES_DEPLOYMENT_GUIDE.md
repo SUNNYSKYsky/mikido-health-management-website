@@ -1,14 +1,20 @@
-# GitHub Pages 部署指南
+# GitHub Pages 部署指南（仅部署 site/ 前端）
 
-1. 在 GitHub 新建仓库，将本展示版全部文件上传（或 push）。
-2. 仓库 **Settings → Pages**：
-   - **Source** 选择 `Deploy from a branch`；
-   - **Branch** 选择 `main`（或 `master`），目录选 `/ (root)`；保存。
-3. 等待 1–2 分钟，页面顶部出现站点地址：
-   `https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPOSITORY_NAME/`
-4. 将该地址替换 README 顶部的"在线预览"占位链接。
-5. 验证：首页可打开、导航可跳转、CSS/JS/图片正常、联系表单为展示模式（不提交）。
+本仓库通过 GitHub Actions 仅将 `site/` 目录（纯前端官网）发布到 GitHub Pages；
+`admin/`、`backend/`、`docs/backend/`、`scripts/` 等仅保留在仓库中，**不进入在线网站**。
+
+## 启用步骤
+1. 仓库 **Settings → Pages**。
+2. **Source** 选择 **GitHub Actions**（不要选 Deploy from a branch）。
+3. 推送到 `main` 分支即自动触发工作流 `Deploy Frontend Portfolio to GitHub Pages`（也可在 Actions 页手动 Run workflow）。
+4. 工作流仅上传 `./site` 作为部署产物。
+
+## 查看与更新
+- **查看部署**：仓库 **Actions** 标签 → 选最近一次运行 → 完成后在 `deploy` 步骤或 Settings→Pages 顶部看到网址：
+  `https://YOUR_GITHUB_USERNAME.github.io/mikido-health-management-website/`
+- **更新网站**：修改 `site/` 内文件 → 提交并推送到 `main` → 自动重新部署。
+- **回滚**：在 Actions 中 re-run 之前成功的工作流，或 `git revert` 后再推送。
 
 ## 注意
-- 所有路径均为相对路径，兼容 GitHub Pages 子目录。
-- admin/ 与 backend/ 不在官网导航中引用；如不希望公开可在上传前移除（不影响前端展示）。
+- 在线网站只包含 `site/` 的前端页面，不含后台入口、数据库或密钥。
+- 全部资源相对路径，兼容 Pages 子目录。

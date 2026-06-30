@@ -2,7 +2,7 @@
 
 > 高端健康管理、日本医疗资源咨询、健康陪跑、高尔夫健康之旅与线下私享活动的多页面品牌官网项目。
 
-**🔗 在线预览（GitHub Pages）**：`https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPOSITORY_NAME/`
+**🔗 在线预览（GitHub Pages）**：`https://YOUR_GITHUB_USERNAME.github.io/mikido-health-management-website/`
 > 上传 GitHub 并在 Settings → Pages 启用后，将上面占位替换为你的真实地址（步骤见 [docs/GITHUB_PAGES_DEPLOYMENT_GUIDE.md](docs/GITHUB_PAGES_DEPLOYMENT_GUIDE.md)）。
 
 ---
