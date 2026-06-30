@@ -39,12 +39,7 @@
 
   <!-- 供应链：生产前应改为本地 vendor 固定版本 + SRI（见 ADR-010） -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-  <script>
-    (function(){
-      var local = location.hostname === "127.0.0.1" || location.hostname === "localhost";
-      document.write('<script src="' + (local ? 'config.local.js' : 'config.js') + '" onerror="/* 未配置则停留登录页并提示 */"><\/script>');
-    })();
-  </script>
+  <script src="config.js" onerror="/* 未配置则停留登录页并提示 */"></script>
   <script src="ui.js"></script>
   <script src="api.js"></script>
   <script src="auth.js"></script>
